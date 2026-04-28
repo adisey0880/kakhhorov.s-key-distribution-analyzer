@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Distribution Analyzer — Каххоров Санжар</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Key Distribution Analyzer — Каххоров Санжар">
+    <meta property="og:description" content="Индивидуальный проект: Анализ алгоритмов распределения криптографических ключей. Демонстрация методов, симуляция Диффи-Хеллмана и KDC.">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:type" content="website">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="header-brand">
+        <h1>Key Distribution Analyzer</h1>
+        <span>Анализ алгоритмов распределения криптографических ключей</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#task">Постановка задачи</a></li>
+            <li><a href="#theory">Теория</a></li>
+            <li><a href="#symmetric">Симметричное</a></li>
+            <li><a href="#dh">Диффи–Хеллман</a></li>
+            <li><a href="#kdc">KDC</a></li>
+            <li><a href="#comparison">Сравнение</a></li>
+            <li><a href="#threats">Угрозы</a></li>
+            <li><a href="#results">Результаты</a></li>
+            <li><a href="#instructions">Инструкция</a></li>
+            <li><a href="#author">Об авторе</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- Главная страница -->
+    <section id="home">
+        <h2>Анализ алгоритмов распределения криптографических ключей</h2>
+        <div class="section-desc">
+            <strong>Автор проекта:</strong> Каххоров Санжар <br><br>
+            Веб-приложение демонстрирует основные методы распределения ключей, включая симметричный обмен, алгоритм Диффи–Хеллмана и распределение ключей через центр доверия. 
+            Проект разработан как учебный инструмент для изучения криптографических протоколов.
+        </div>
+        <div class="buttons-row">
+            <button class="btn btn-primary" onclick="document.getElementById('theory').scrollIntoView({behavior: 'smooth'})">Теория</button>
+            <button class="btn" onclick="document.getElementById('symmetric').scrollIntoView({behavior: 'smooth'})">Симметричный обмен</button>
+            <button class="btn" onclick="document.getElementById('dh').scrollIntoView({behavior: 'smooth'})">Диффи–Хеллман</button>
+            <button class="btn" onclick="document.getElementById('kdc').scrollIntoView({behavior: 'smooth'})">KDC</button>
+            <button class="btn btn-warning" onclick="document.getElementById('instructions').scrollIntoView({behavior: 'smooth'})">Инструкция</button>
+        </div>
+    </section>
+
+    <!-- Постановка задачи -->
+    <section id="task">
+        <h2>Постановка задачи</h2>
+        <div class="section-desc">
+            Задачей проекта является разработка веб-приложения для анализа алгоритмов распределения криптографических ключей. Приложение должно демонстрировать основные способы передачи и согласования ключей, показывать их преимущества, недостатки и возможные угрозы безопасности.
+        </div>
+        <div class="card" style="margin-top:1rem;">
+            <h3>Список задач:</h3>
+            <ol style="margin-left: 1.5rem; color: var(--text-muted);">
+                <li>изучить понятие распределения криптографических ключей;</li>
+                <li>рассмотреть симметричный способ передачи ключа;</li>
+                <li>реализовать демонстрацию алгоритма Диффи–Хеллмана;</li>
+                <li>рассмотреть распределение ключей через центр доверия KDC;</li>
+                <li>сравнить алгоритмы по безопасности, сложности и применимости;</li>
+                <li>реализовать визуальные схемы обмена ключами;</li>
+                <li>подготовить результаты работы программы;</li>
+                <li>добавить инструкцию пользователя.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Теория распределения ключей -->
+    <section id="theory">
+        <h2>Теория распределения ключей</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Криптографический ключ</h3>
+                <p>Это секретное значение, используемое для шифрования, расшифрования, подписи или проверки данных.</p>
+            </div>
+            <div class="card">
+                <h3>Распределение ключей</h3>
+                <p>Процесс безопасной передачи или согласования ключей между участниками защищённого обмена.</p>
+            </div>
+            <div class="card">
+                <h3>Проблема безопасного канала</h3>
+                <p>Главная проблема заключается в том, что секретный ключ необходимо передать так, чтобы злоумышленник не смог его перехватить.</p>
+            </div>
+            <div class="card">
+                <h3>Симметричный ключ</h3>
+                <p>Один и тот же ключ используется для шифрования и расшифрования данных.</p>
+            </div>
+            <div class="card">
+                <h3>Асимметричный подход</h3>
+                <p>Используются открытые и закрытые ключи, что позволяет безопаснее организовать обмен.</p>
+            </div>
+            <div class="card">
+                <h3>Практическое применение</h3>
+                <p>TLS, VPN, банковские системы, защищённая переписка, корпоративные сети, электронная подпись.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Симметричное распределение ключей -->
+    <section id="symmetric">
+        <h2>Симметричное распределение ключей</h2>
+        <div class="scheme">
+            Sender &rarr; [ Secret Key ] &rarr; Secure Channel &rarr; Receiver
+        </div>
+        <div class="section-desc">
+            При симметричном распределении один секретный ключ должен быть заранее известен обеим сторонам. Основная проблема такого метода заключается в необходимости безопасной передачи ключа.
+        </div>
+        
+        <div class="input-row">
+            <div class="form-group">
+                <label for="symSender">Имя отправителя</label>
+                <input type="text" id="symSender" value="Alice">
+            </div>
+            <div class="form-group">
+                <label for="symReceiver">Имя получателя</label>
+                <input type="text" id="symReceiver" value="Bob">
+            </div>
+            <div class="form-group">
+                <label for="symKey">Секретный ключ</label>
+                <input type="text" id="symKey" value="SuperSecret123">
+            </div>
+            <div class="form-group">
+                <label for="symMessage">Сообщение</label>
+                <input type="text" id="symMessage" value="Hello World">
+            </div>
+        </div>
+
+        <div class="buttons-row">
+            <button class="btn btn-primary" id="btnSymTransfer">Передать ключ</button>
+            <button class="btn btn-success" id="btnSymEncrypt">Зашифровать сообщение</button>
+            <button class="btn btn-warning" id="btnSymRisk">Показать риск перехвата</button>
+        </div>
+
+        <div class="output-console" id="symConsole">Ожидание действий...</div>
+    </section>
+
+    <!-- Алгоритм Диффи–Хеллмана -->
+    <section id="dh">
+        <h2>Алгоритм Диффи–Хеллмана</h2>
+        <div class="scheme">
+            Alice (a) &rarr; Public A &rarr; [ Exchange ] &larr; Public B &larr; Bob (b) <br>
+            &#8628; Shared Key K &#8600;
+        </div>
+        <div class="section-desc">
+            Алгоритм Диффи–Хеллмана позволяет двум сторонам согласовать общий секретный ключ по открытому (незащищенному) каналу связи, обмениваясь только публичными параметрами.
+        </div>
+        <div class="section-desc" style="color: var(--accent-yellow);">
+            <strong>Предупреждение:</strong> Алгоритм уязвим к атаке "человек посередине" (Man-in-the-Middle) без использования аутентификации.
+        </div>
+        
+        <div class="input-row">
+            <div class="form-group">
+                <label for="dhP">Простое число p</label>
+                <input type="number" id="dhP" value="23">
+            </div>
+            <div class="form-group">
+                <label for="dhG">Основание g</label>
+                <input type="number" id="dhG" value="5">
+            </div>
+            <div class="form-group">
+                <label for="dhA">Секрет Alice (a)</label>
+                <input type="number" id="dhA" value="6">
+            </div>
+            <div class="form-group">
+                <label for="dhB">Секрет Bob (b)</label>
+                <input type="number" id="dhB" value="15">
+            </div>
+        </div>
+
+        <div class="buttons-row">
+            <button class="btn btn-primary" id="btnDhCalc">Вычислить общий ключ</button>
+        </div>
+
+        <div class="output-console" id="dhConsole">Ожидание вычислений...</div>
+    </section>
+
+    <!-- Центр распределения ключей KDC -->
+    <section id="kdc">
+        <h2>Центр распределения ключей KDC</h2>
+        <div class="scheme">
+            Alice &rarr; [ KDC ] &rarr; Session Key &rarr; Bob
+        </div>
+        <div class="section-desc">
+            KDC (Key Distribution Center) — доверенный центр, который помогает участникам получить сеансовый ключ для защищённого обмена. Каждая сторона имеет уникальный мастер-ключ, известный только ей и KDC.
+        </div>
+        <div class="section-desc" style="color: var(--accent-yellow);">
+            <strong>Предупреждение:</strong> Недостатком KDC является зависимость от доверенного центра. При компрометации KDC безопасность всей системы нарушается.
+        </div>
+        
+        <div class="input-row">
+            <div class="form-group">
+                <label for="kdcUserA">Пользователь A</label>
+                <input type="text" id="kdcUserA" value="Alice">
+            </div>
+            <div class="form-group">
+                <label for="kdcUserB">Пользователь B</label>
+                <input type="text" id="kdcUserB" value="Bob">
+            </div>
+            <div class="form-group">
+                <label for="kdcService">Название сервиса</label>
+                <input type="text" id="kdcService" value="SecureChat">
+            </div>
+            <div class="form-group">
+                <label for="kdcValidity">Срок действия (в сек)</label>
+                <input type="number" id="kdcValidity" value="60">
+            </div>
+        </div>
+
+        <div class="buttons-row">
+            <button class="btn btn-primary" id="btnKdcRequest">Запросить сеансовый ключ</button>
+            <button class="btn btn-success" id="btnKdcIssue">Выдать ключ</button>
+            <button class="btn btn-warning" id="btnKdcCheck">Проверить срок действия</button>
+        </div>
+
+        <div class="output-console" id="kdcConsole">Ожидание запроса к KDC...</div>
+    </section>
+
+    <!-- Сравнение алгоритмов распределения ключей -->
+    <section id="comparison">
+        <h2>Сравнение алгоритмов распределения ключей</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Метод</th>
+                    <th>Основная идея</th>
+                    <th>Защищённый канал</th>
+                    <th>Доверенный центр</th>
+                    <th>Преимущества</th>
+                    <th>Недостатки</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Симметричный обмен</td>
+                    <td>Заранее переданный ключ</td>
+                    <td>Требуется</td>
+                    <td>Нет</td>
+                    <td>Простота, скорость</td>
+                    <td>Проблема передачи ключа</td>
+                </tr>
+                <tr>
+                    <td>Диффи–Хеллман</td>
+                    <td>Математическое согласование</td>
+                    <td>Не требуется</td>
+                    <td>Нет</td>
+                    <td>Обмен по открытому каналу</td>
+                    <td>Уязвимость к MITM</td>
+                </tr>
+                <tr>
+                    <td>KDC</td>
+                    <td>Выдача сеансовых ключей</td>
+                    <td>Только с KDC</td>
+                    <td>Да</td>
+                    <td>Удобство в сетях</td>
+                    <td>Единая точка отказа</td>
+                </tr>
+                <tr>
+                    <td>PKI / Сертификаты</td>
+                    <td>Асимметричные ключи + подпись ЦС</td>
+                    <td>Не требуется</td>
+                    <td>Да (ЦС)</td>
+                    <td>Высокая безопасность, масштабируемость</td>
+                    <td>Сложность инфраструктуры</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Угрозы безопасности -->
+    <section id="threats">
+        <h2>Угрозы безопасности</h2>
+        <div class="cards-grid">
+            <div class="card" style="border-color: var(--accent-red);">
+                <h3 style="color: var(--accent-red);">Перехват ключа</h3>
+                <p>Злоумышленник получает ключ при передаче по небезопасному каналу.</p>
+            </div>
+            <div class="card" style="border-color: var(--accent-red);">
+                <h3 style="color: var(--accent-red);">Атака человек посередине</h3>
+                <p>Злоумышленник подменяет открытые параметры обмена ключами.</p>
+            </div>
+            <div class="card" style="border-color: var(--accent-red);">
+                <h3 style="color: var(--accent-red);">Компрометация KDC</h3>
+                <p>При взломе центра распределения ключей нарушается безопасность всей системы.</p>
+            </div>
+            <div class="card" style="border-color: var(--accent-yellow);">
+                <h3 style="color: var(--accent-yellow);">Слабые параметры</h3>
+                <p>Использование малых чисел или слабых ключей снижает стойкость алгоритма.</p>
+            </div>
+            <div class="card" style="border-color: var(--accent-yellow);">
+                <h3 style="color: var(--accent-yellow);">Повторное использование ключей</h3>
+                <p>Длительное использование одного ключа повышает риск компрометации.</p>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+            <h3 style="color: var(--accent-green);">Рекомендации:</h3>
+            <ul style="margin-left: 1.5rem; color: var(--text-muted);">
+                <li>использовать достаточную длину ключей;</li>
+                <li>применять аутентификацию;</li>
+                <li>использовать защищённые протоколы;</li>
+                <li>регулярно обновлять ключи;</li>
+                <li>применять сертификаты и доверенные центры.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Результаты работы программы -->
+    <section id="results">
+        <h2>Результаты работы программы</h2>
+        <div class="section-desc">Логирование операций для фиксации результатов и формирования отчета.</div>
+        
+        <table class="data-table" id="resultsTable">
+            <thead>
+                <tr>
+                    <th>Время</th>
+                    <th>Операция</th>
+                    <th>Алгоритм</th>
+                    <th>Входные параметры</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <!-- Результаты будут добавляться сюда -->
+            </tbody>
+        </table>
+
+        <div class="buttons-row" style="margin-top: 1.5rem;">
+            <button class="btn btn-warning" id="btnClearLogs">Очистить результаты</button>
+        </div>
+    </section>
+
+    <!-- Инструкция пользователя -->
+    <section id="instructions">
+        <h2>Инструкция пользователя</h2>
+        <div class="card">
+            <ol style="margin-left: 1.5rem; color: var(--text-muted); line-height: 1.8;">
+                <li>Откройте веб-приложение.</li>
+                <li>Перейдите в раздел "Симметричное распределение".</li>
+                <li>Введите секретный ключ и сообщение.</li>
+                <li>Нажмите "Передать ключ" и изучите результат.</li>
+                <li>Перейдите в раздел "Диффи–Хеллман".</li>
+                <li>Введите параметры p, g, a и b.</li>
+                <li>Нажмите "Вычислить общий ключ".</li>
+                <li>Убедитесь, что Alice и Bob получили одинаковый ключ.</li>
+                <li>Перейдите в раздел "KDC".</li>
+                <li>Запросите сеансовый ключ.</li>
+                <li>Изучите таблицу сравнения алгоритмов.</li>
+                <li>Сохраните результаты работы программы для отчёта.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Анализ используемых программных средств -->
+    <section id="tools">
+        <h2>Анализ используемых программных средств</h2>
+        <div class="card">
+            <p style="margin-bottom: 1rem;">Использованные средства:</p>
+            <ul style="margin-left: 1.5rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                <li><strong>HTML5</strong> — структура веб-приложения;</li>
+                <li><strong>CSS3</strong> — оформление интерфейса;</li>
+                <li><strong>JavaScript</strong> — логика симуляции алгоритмов;</li>
+                <li><strong>GitHub</strong> — хранение исходного кода;</li>
+                <li><strong>Vercel</strong> — размещение веб-приложения.</li>
+            </ul>
+            <p>Реализация в виде веб-приложения обеспечивает кроссплатформенность, так как программа запускается в браузере и не требует установки дополнительного программного обеспечения.</p>
+        </div>
+    </section>
+
+    <!-- Практическая значимость -->
+    <section id="significance">
+        <h2>Практическая значимость</h2>
+        <div class="card">
+            <p>Разработанное веб-приложение позволяет наглядно изучить алгоритмы распределения криптографических ключей. Программа демонстрирует симметричный способ передачи ключа, алгоритм Диффи–Хеллмана и модель распределения ключей через центр доверия. Она может использоваться как учебный инструмент при изучении криптографических протоколов.</p>
+            <br>
+            <p style="color: var(--accent-cyan);">Проект разработан студентом Каххоровым Санжаром.</p>
+        </div>
+    </section>
+
+    <!-- Об авторе -->
+    <section id="author">
+        <h2>Об авторе</h2>
+        <div class="card" style="text-align: center;">
+            <p><strong>Каххоров Санжар</strong></p>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                Автор веб-приложения <em>Key Distribution Analyzer</em>, разработанного в рамках индивидуального проекта по информационной безопасности.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    Key Distribution Analyzer | Автор: Каххоров Санжар
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
